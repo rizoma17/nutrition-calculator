@@ -6,7 +6,15 @@
 <title>營養計算器</title>
 <meta name="application-name" content="營養計算器">
 <meta name="apple-mobile-web-app-title" content="營養計算器">
-<meta name="theme-color" content="#236650">
+<meta name="theme-color" content="#f5f6f2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="120x120" href="./apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#263e35;background:#f5f6f2;font-size:16px}
 *{box-sizing:border-box}body{margin:0}button,input{font:inherit}input,select,textarea{font-size:16px}button{cursor:pointer;touch-action:manipulation}
@@ -47,11 +55,19 @@ button{border:0;border-radius:12px;padding:12px;background:#eaf0e8;color:#325443
 #foods .food.swiping .swipe-delete{transition:none}
 .food-drag-ghost .swipe-delete{display:none}
 #hiddenFoodList{display:grid;gap:6px}#hiddenFoodList button{text-align:left}
+.app-brand{display:flex;align-items:center;gap:12px}
+.app-brand img{flex:none;border-radius:23%;border:1px solid #e2e7de}
+.app-brand h1{margin:0;line-height:1.25}
+.app-brand p{margin:2px 0 0}
 </style>
 </head>
 <body>
 <main class="container">
-<button id="updateApp" type="button" hidden>已有新版，點此更新</button><header><h1>營養計算器</h1><p class="muted">把每一餐，記得剛剛好。</p></header>
+<button id="updateApp" type="button" hidden>已有新版，點此更新</button>
+<header class="app-brand">
+  <img src="./apple-touch-icon.png" alt="" width="56" height="56">
+  <div><h1>營養計算器</h1><p class="muted">把每一餐，記得剛剛好。</p></div>
+</header>
 <div class="datebar"><label for="recordDate">紀錄日期</label><input id="recordDate" type="date"><button id="today" type="button">今天</button></div>
 <nav class="tabs" aria-label="選擇餐別"><button type="button" data-meal="breakfast">早餐</button><button type="button" data-meal="lunch">午餐</button><button type="button" data-meal="dinner">晚餐</button><button type="button" data-meal="other">其他</button></nav>
 <section class="card" aria-label="當日各餐總計"><h2>當日各餐</h2><div id="mealSummary" class="meal-summary"></div></section>
